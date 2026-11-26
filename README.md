@@ -1,53 +1,92 @@
-# merkle-tree-generator
+# Merkle Tree Generator
 
-## Proyecto Final: Árboles de Merkle
+Generador interactivo de **árboles de Merkle** desarrollado en Python con
+enfoque de programación orientada a objetos.
 
-**Materia:** Lenguajes, computabilidad y Aplicaciones Modernas
+## Proyecto Final
 
-**Institución:** Universidad Tecnológica Nacional - Facultad Regional Delta
-
-**Proyecto selecconado:** N°27 Árboles de Merkle y Blockchain
-
-**Lenguaje:** Python 3.12.1 - Enfoque POO
-
-**Alumna:** Priscila Belén Della Vecchia
-
----
+- **Materia:** Lenguajes, computabilidad y Aplicaciones Modernas
+- **Institución:** Universidad Tecnológica Nacional - Facultad Regional Delta
+- **Proyecto seleccionado:** N°27 - Árboles de Merkle y Blockchain
+- **Lenguaje:** Python 3.12.1
+- **Alumna:** Priscila Belén Della Vecchia
 
 ## Descripción
 
-Este proyecto implementa una simulación de una **Blockchain simplificada** cuyo mecanismo de integridad de datos se basa en la construcción de **Árboles de Merkle**.El desarrollo adopta un enfoque puramente **Orientado a Objetos (POO)**, aplicando patrones de diseño para estructurar jerárquicamente las transacciones, la raíz criptográfica de los árboles y la cadena inmutable de bloques.
+La aplicación construye un árbol de Merkle a partir de una lista de datos
+introducidos desde una consola interactiva. Cada dato se representa como un
+nodo hoja y se procesa mediante hashes SHA-256 hasta obtener la raíz del
+árbol.
 
----
+El proyecto utiliza el patrón de diseño **Composite**, que permite tratar
+las hojas y los nodos internos mediante una interfaz común.
 
-## Objetivos
+## Funcionamiento
 
-1.  **Construcción y verificación de árboles de Merkle** - Generación del árbol desde las hojas hasta la raíz
-2.  **Simulación de Blockhain** - Modelado de bloques que contendrán marcas de tiempo, la raíz del Arbol de Merkle asociada a susansacciones y el hash de enlace con el bloque anterior
-3.  **Demostración de inmutabilidad** - Validación de la integridad matemática de toda la cadena
+1. Cada hoja calcula el hash de su dato: `SHA256(dato)`.
+2. Cada nodo interno combina los hashes de sus hijos:
+   `SHA256(hash_hijo_izquierdo + hash_hijo_derecho)`.
+3. Si la cantidad de nodos es impar, se duplica el último nodo de esa capa.
+4. El proceso continúa hasta que queda un único nodo: la raíz de Merkle.
 
----
+## Requisitos
 
-## Arquitectura
+- Python 3.12 o posterior
+- No se requieren paquetes externos
 
-TBD  
-Voy a utilizar el patrón de diseño **Composite** en donde se facilitará la identificación de los nodos interno y de las hojas del árbol, permitiendo la construcción de la raíz a partir de las hojas y la verificación de la integridad de los datos.
+## Ejecutar el programa
 
-La idea es la siguiente:
+Desde una terminal de PowerShell, ubicada en la carpeta del proyecto:
 
-1.  Todos los nodos del árbol comparten ua interfaz común capaz de responder a la pregunta de si es un nodo interno o una hoja, y de calcular su hash.
-2.  La hoja calcula el hash del dato que almacena Hash\_Hoja=SHA256(dato)
-3.  El nodo interno calcula el hash de sus hijos Hash\_Nodo=SHA256(Hash\_Hijo1+Hash\_Hijo2)
-
-## Estructua del repositorio (Tentativo)
-
+```powershell
+cd "C:\Users\prisc\Documents\GitHub\merkle-tree-generator"
+python main.py
 ```
+
+Al iniciar se muestra un menú con estas opciones:
+
+1. Crear un árbol de Merkle.
+2. Mostrar la estructura gráfica del árbol.
+3. Consultar el hash raíz.
+4. Consultar el hash de un dato específico.
+5. Generar la prueba de inclusión (Merkle proof) de un dato y verificarla.
+6. Verificar un dato contra la raíz usando la prueba de una hoja (con un dato
+   alterado la verificación falla).
+7. Salir y limpiar la consola.
+
+### Pruebas de inclusión
+
+Una prueba es la lista de hashes hermanos (con su lado, izquierda o derecha)
+que van desde una hoja hasta la raíz. Quien verifica recalcula la raíz con
+`ArbolMerkle.verificar_prueba(dato, prueba, raiz)` sin necesitar el resto de
+los datos.
+
+## Ejecutar las pruebas
+
+Las pruebas automatizadas utilizan el módulo `unittest` incluido en Python:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+También puede comprobarse la sintaxis de todos los archivos:
+
+```powershell
+python -m compileall .
+```
+
+## Estructura del proyecto
+
+```text
+merkle-tree-generator/
+├── main.py
+├── README.md
 ├── src/
-│   ├── __init__.py
-│   ├── merkle_tree.py    
-│   └── blockchain.py     
-├── main.py               
-├── tests/
-│   └── test_blockchain.py
-└──README.md              
+│   ├── arbol_merkle.py
+│   ├── nodo_interface.py
+│   └── models/
+│       ├── nodo_hoja.py
+│       └── nodo_interno.py
+└── tests/
+    └── test_merkle_tree.py
 ```
